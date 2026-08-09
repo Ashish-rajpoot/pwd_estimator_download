@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PWD Estimate PDF Downloader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f5f6f8;
+      color: #222;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+    h1 { margin-top: 0; }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #bulkBtn {
+      background: #1769aa;
+      color: white;
+      font-size: 15px;
+    }
+    #bulkBtn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+    .download-btn {
+      background: #198754;
+      color: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f0f2f5;
+    }
+    code {
+      word-break: break-all;
+    }
+    #status {
+      margin-left: 5px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PWD Estimate PDF Downloader</h1>
+
+    <div class="toolbar">
+      <button id="bulkBtn" onclick="downloadAll()">Download All</button>
+      <span id="status">7 estimates available</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Work ID</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><code>Hx7frqy0Mh48ks4u5eyB_Q</code></td>
+          <td><button class="download-btn" onclick="downloadOne(0)">Download</button></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><code>tjh29QYqFHydObRw_ceqZQ</code></td>
+          <td><button class="download-btn" onclick="downloadOne(1)">Download</button></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>OeI80mi0qlk8lvqdqIy23A</code></td>
+          <td><button class="download-btn" onclick="downloadOne(2)">Download</button></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>DtEB7TfdS5KC4CUSkQj3gQ</code></td>
+          <td><button class="download-btn" onclick="downloadOne(3)">Download</button></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><code>9rgIjEqUeEIGGpm1InQwyg</code></td>
+          <td><button class="download-btn" onclick="downloadOne(4)">Download</button></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><code>Tq9WO702TKO24mdc13Il6w</code></td>
+          <td><button class="download-btn" onclick="downloadOne(5)">Download</button></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><code>GbNlFTolQCGfqTPV1LVbQQ</code></td>
+          <td><button class="download-btn" onclick="downloadOne(6)">Download</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const urls = [
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=Hx7frqy0Mh48ks4u5eyB_Q",
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=tjh29QYqFHydObRw_ceqZQ",
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=OeI80mi0qlk8lvqdqIy23A",
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=DtEB7TfdS5KC4CUSkQj3gQ",
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=9rgIjEqUeEIGGpm1InQwyg",
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=Tq9WO702TKO24mdc13Il6w",
+      "https://pwdestimator2.icampus360.in/JE/DownloadFinalPDF?WorkIds=GbNlFTolQCGfqTPV1LVbQQ"
+    ];
+
+    function downloadOne(index) {
+      const link = document.createElement("a");
+      link.href = urls[index];
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    async function downloadAll() {
+      const button = document.getElementById("bulkBtn");
+      const status = document.getElementById("status");
+
+      button.disabled = true;
+
+      for (let i = 0; i < urls.length; i++) {
+        status.textContent = `Opening PDF ${i + 1} of ${urls.length}...`;
+
+        const link = document.createElement("a");
+        link.href = urls[i];
+        link.target = "_blank";
+        link.rel = "noopener";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        // Small delay to reduce the chance of the browser blocking
+        // multiple downloads/tabs as a popup.
+        await new Promise(resolve => setTimeout(resolve, 1200));
+      }
+
+      status.textContent = `Finished opening ${urls.length} PDFs.`;
+      button.disabled = false;
+    }
+  </script>
+</body>
+</html>
